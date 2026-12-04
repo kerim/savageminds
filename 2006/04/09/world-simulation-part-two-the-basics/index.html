@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<!--[if IE 7]>
+<html class="ie ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html class="ie ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width">
+	<title>World Simulation Part Two: The Basics | Savage Minds</title>
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<link rel="pingback" href="/xmlrpc.php">
+	<link rel="shortcut icon" href="/wp-content/themes/savageminds/favicon.ico" />
+
+	
+	<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link href='https://fonts.gstatic.com/' crossorigin rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="Savage Minds &raquo; Feed" href="/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Savage Minds &raquo; Comments Feed" href="/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Savage Minds &raquo; World Simulation Part Two: The Basics Comments Feed" href="/2006/04/09/world-simulation-part-two-the-basics/feed/" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.3\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.3\/svg\/","svgExt":".svg","source":{"concatemoji":"\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.9.1"}};
+			!function(a,b,c){function d(a,b){var c=String.fromCharCode;l.clearRect(0,0,k.width,k.height),l.fillText(c.apply(this,a),0,0);var d=k.toDataURL();l.clearRect(0,0,k.width,k.height),l.fillText(c.apply(this,b),0,0);var e=k.toDataURL();return d===e}function e(a){var b;if(!l||!l.fillText)return!1;switch(l.textBaseline="top",l.font="600 32px Arial",a){case"flag":return!(b=d([55356,56826,55356,56819],[55356,56826,8203,55356,56819]))&&(b=d([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]),!b);case"emoji":return b=d([55358,56794,8205,9794,65039],[55358,56794,8203,9794,65039]),!b}return!1}function f(a){var c=b.createElement("script");c.src=a,c.defer=c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var g,h,i,j,k=b.createElement("canvas"),l=k.getContext&&k.getContext("2d");for(j=Array("flag","emoji"),c.supports={everything:!0,everythingExceptFlag:!0},i=0;i<j.length;i++)c.supports[j[i]]=e(j[i]),c.supports.everything=c.supports.everything&&c.supports[j[i]],"flag"!==j[i]&&(c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&c.supports[j[i]]);c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&!c.supports.flag,c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.everything||(h=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",h,!1),a.addEventListener("load",h,!1)):(a.attachEvent("onload",h),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),g=c.source||{},g.concatemoji?f(g.concatemoji):g.wpemoji&&g.twemoji&&(f(g.twemoji),f(g.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='z-authors-css'  href='/wp-content/plugins/authors-widget/css/authors.css?ver=4.9.1' type='text/css' media='all' />
+<link rel='stylesheet' id='bwp-rc-css'  href='/wp-content/plugins/bwp-recent-comments/css/bwp-recent-comments-noava.css?ver=1.2.2' type='text/css' media='all' />
+<link rel='stylesheet' id='orgseries-default-css-css'  href='/wp-content/plugins/organize-series/orgSeries.css?ver=4.9.1' type='text/css' media='all' />
+<link rel='stylesheet' id='twentythirteen-fonts-css'  href='https://fonts.googleapis.com/css?family=Source+Sans+Pro%3A300%2C400%2C700%2C300italic%2C400italic%2C700italic%7CBitter%3A400%2C700&#038;subset=latin%2Clatin-ext' type='text/css' media='all' />
+<link rel='stylesheet' id='genericons-css'  href='/wp-content/themes/twentythirteen/genericons/genericons.css?ver=3.03' type='text/css' media='all' />
+<link rel='stylesheet' id='twentythirteen-style-css'  href='/wp-content/themes/savageminds/style.css?ver=2013-07-18' type='text/css' media='all' />
+<link rel='stylesheet' id='amrusers-css'  href='/wp-content/plugins/amr-users/css/amrusersfront.css?ver=4.9.1' type='text/css' media='all' />
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.4.1'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var authors = {"nonce":"bcb583ea62","action":"load_utility","ajaxurl":"\/wp-admin\/admin-ajax.php"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='/wp-content/plugins/authors-widget/js/jquery.widget.js?ver=4.9.1'></script>
+<link rel='https://api.w.org/' href='/wp-json/' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="/wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='A Thin Hypothesis About Fat People' href='/2006/04/09/a-thin-hypothesis-about-fat-people/' />
+<link rel='next' title='Questia: Suck or Not Suck?' href='/2006/04/09/questia-suck-or-not-suck/' />
+<meta name="generator" content="WordPress 4.9.1" />
+<link rel="canonical" href="/2006/04/09/world-simulation-part-two-the-basics/" />
+<link rel='shortlink' href='/?p=443' />
+<link rel="alternate" type="application/json+oembed" href="/wp-json/oembed/1.0/embed?url=https%3A%2F%2F%2F2006%2F04%2F09%2Fworld-simulation-part-two-the-basics%2F" />
+<link rel="alternate" type="text/xml+oembed" href="/wp-json/oembed/1.0/embed?url=https%3A%2F%2F%2F2006%2F04%2F09%2Fworld-simulation-part-two-the-basics%2F&#038;format=xml" />
+<!-- Resonsive embed styles --><style type="text/css">.embed-container { max-width: 100%; margin: 1.5em 0; } .embed-container .embed-container-inner { position: relative !important; padding-bottom: 56.25% !important; height: 0 !important; overflow: hidden !important; } .embed-container iframe, .embed-container object, .embed-container embed { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; }</style>	<style type="text/css" id="twentythirteen-header-css">
+			.site-header {
+			background: url(/wp-content/image-upload/Anton_Mollis_Banner_autocolor.jpg) no-repeat scroll top;
+			background-size: 1600px auto;
+		}
+		@media (max-width: 767px) {
+			.site-header {
+				background-size: 768px auto;
+			}
+		}
+		@media (max-width: 359px) {
+			.site-header {
+				background-size: 360px auto;
+			}
+		}
+		</style>
+			<style type="text/css" id="wp-custom-css">
+			/*
+Welcome to Custom CSS!
+
+CSS (Cascading Style Sheets) is a kind of code that tells the browser how
+to render a web page. You may delete these comments and get started with
+your customizations.
+
+By default, your stylesheet will be loaded after the theme stylesheets,
+which means that your rules can take precedence and override the theme CSS
+rules. Just write here what you want to change, you don't need to copy all
+your theme's stylesheet content.
+*/
+a:link, a:visited {
+	font-weight: bold;
+}
+
+.video-container {
+	position: relative;
+	padding-bottom: 56.25%;
+	padding-top: 30px;
+	height: 0;
+	overflow: hidden;
+	margin-bottom: 30px;
+}
+
+.video-container iframe,  
+.video-container object,  
+.video-container embed {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}		</style>
+	
+
+</head>
+
+<body data-rsssl=1 class="post-template-default single single-post postid-443 single-format-standard">
+	<div id="page" class="hfeed site">
+		<header id="masthead" class="site-header" role="banner">
+			<a class="home-link" href="/" title="Savage Minds" rel="home">
+				<h1 class="site-title">Savage Minds</h1>
+				<br/>
+				<h2 class="site-description">Notes and Queries in Anthropology</h2>
+			</a>
+			<div id="navbar" class="navbar">
+				<nav id="site-navigation" class="navigation main-navigation" role="navigation">
+					<h3 class="menu-toggle">Menu</h3>
+					<a class="screen-reader-text skip-link" href="#content" title="Skip to content">Skip to content</a>
+					<div class="menu-savageminds-menu-container"><ul id="menu-savageminds-menu" class="nav-menu"><li id="menu-item-9674" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9674"><a href="/about/">About</a></li>
+<li id="menu-item-10127" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10127"><a href="/authors/">Authors</a></li>
+<li id="menu-item-9679" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9679"><a href="/our-writing/">Our Writing</a></li>
+<li id="menu-item-9676" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9676"><a href="/comments-policy/">Comments Policy</a></li>
+<li id="menu-item-9677" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9677"><a href="/contact/">Contact</a></li>
+<li id="menu-item-9680" class="nav-social-facebook menu-item menu-item-type-custom menu-item-object-custom menu-item-9680"><a href="http://www.facebook.com/savagemindsblog">Facebook</a></li>
+<li id="menu-item-9681" class="nav-social-twitter menu-item menu-item-type-custom menu-item-object-custom menu-item-9681"><a href="http://twitter.com/savageminds">Twitter</a></li>
+</ul></div>					<form role="search" method="get" class="search-form" action="/">
+				<label>
+					<span class="screen-reader-text">Search for:</span>
+					<input type="search" class="search-field" placeholder="Search &hellip;" value="" name="s" />
+				</label>
+				<input type="submit" class="search-submit" value="Search" />
+			</form>				</nav><!-- #site-navigation -->
+			</div><!-- #navbar -->
+		</header><!-- #masthead -->
+
+		<div id="main" class="site-main">
+
+	<div id="primary" class="content-area">
+		<div id="content" class="site-content" role="main">
+
+						
+				
+<article id="post-443" class="post-443 post type-post status-publish format-standard hentry category-how-to tag-globalization tag-history tag-pedagogy tag-war">
+	<header class="entry-header">
+		
+				<h1 class="entry-title">World Simulation Part Two: The Basics</h1>
+				
+			<div class="entry-meta">
+			<span class="date"><a href="/2006/04/09/world-simulation-part-two-the-basics/" title="Permalink to World Simulation Part Two: The Basics" rel="bookmark"><time class="entry-date" datetime="2006-04-09T08:15:05+00:00">April 9, 2006</time></a></span><span class="author vcard"><a class="url fn n" href="/author/mike/" title="View all posts by Mike" rel="author">Mike</a></span>								</div><!-- .entry-meta -->
+	</header><!-- .entry-header -->
+
+		<div class="entry-content">
+		<p>Using the now classic metaphor, if we imagine all of human evolution to have occurred in the past hour, the last 550 years that the World Simulation attempts to simulate is no more than a few tenths of a second.  While these final tenths have brought us tremendous technological advances, they have also brought us unparalleled global inequality, the most deadly wars of all time, and a precarious environmental situation.  Our population is more than 10 times what it was just a few short tenths of a second ago.  The richest 225 humans on earth have more wealth than the poorest 2.5 billion people combined and the richest 20% of humans on earth account for 86% of consumption and on average make over $25,000/year.  Meanwhile, 1.2 billion people make less than $1/day and over half the world makes less than $2/day.  Humans produce more than enough food to feed everyone in the world, but at least 800 million people are starving.  In 2004, worldwide military expenditures were $950 billion.  In that same year, Worldwatch estimated that it would cost just $12 billion for reproductive health care for all women, $19 billion for the elimination of hunger and malnutrition, $10 billion for clean drinking water for all, and $13 billion to immunize every child in the world from common major diseases.  In these final few tenths of a second we have created a global economy running on nonrenewable fossil fuels, all of which will be gone within the next second on our imaginary clock.  The use of these fuels has increased carbon dioxide levels by almost 30%, nitrous oxide by about 15%, and concentrations of methane have more than doubled – all of which contribute to a rise in global temperature leading to rising sea levels, expanding deserts, and more intense storms.  Perhaps most dramatic, it is in these final tenths of a second on our metaphorical clock that we human beings have attained the ability to literally stop the clock and annihilate ourselves.  Whether or not the clock keeps ticking into the next hour will largely be up to the students we are now teaching.  This is no small task they face.  It may take an almost complete reinvention of how we live and a total revision of how we see the world and our fellow human beings.</p>
+<p>So how do our students view these problems and what do they plan on doing about them?  Some students are well aware of these issues and are seriously engaged in finding solutions.  Unfortunately, the more common perception among students is that these problems are not theirs to solve.  Technology will take care of the environmental problems and those in poverty should take care of themselves.  “We” are rich because we are smart, hard-working, and have our head on straight.  “They” are poor because they are lazy, not smart, and probably corrupt.  In short, our system works.  Their systems do not.  There is little recognition that “our system” might in some ways depend on those of others and vice versa – that perhaps there is ultimately only one system after all, the world system.</p>
+<p>It is almost impossible to say all that and keep the attention of those who don’t want to hear it.  These are statements that are destined to always be preached to the choir and not far beyond.  Fortunately these statements are really secondary to what we really need from our students: good questions that will drive them to understand more about our world and become active and responsible global citizens working to ensure our clock keeps ticking.</p>
+<p><span id="more-443"></span></p>
+<p>The World Simulation is designed to point the way to the questions, while only tentatively suggesting a few answers.  It attempts to bring the entire world into one single room to give students a brief glimpse into how the world works, what the problems are, and how the conditions of one human group are profoundly dependent on the conditions of other human groups, even if those groups may be separated by vast oceans.</p>
+<p>In this post I will lay out the basic rules of the simulation.  Unfortunately I cannot reveal too much because the simulation relies heavily on an element of surprise and some students may find their way to read this.</p>
+<p><strong>The Basics</strong></p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;supplies.jpg&#8221; is missing.</figcaption></figure>
+<p>The simulation is made up of 4 or 5 interaction rounds.  Each interaction round runs for about 12 minutes followed by a 3 minute intermission allowing students to take account of what has occurred and to see if they can “feed themselves.”  The main rule of the simulation is very simple:  in order to survive, at the end of each round each student must have a piece of food (cereal) to eat.  This will require either land (represented by a cereal box from which the student can get food) or money to buy food from others.  If a student cannot eat at the end of the interaction, their death is marked as a “famine” by the “cultural historian” (see below) and the death decreases the total population of the culture by 5%.  The student who starved must go to a nearby land as a refugee and hope for the best.</p>
+<p>After the intermission, there is a 3 minute “news update” which I use to draw connections to real world events that are currently being simulated.  The news is an audio-visual extravaganza complete with commercials advertising some of the new products being created by emerging imperialists.</p>
+<p>At the beginning of the simulation, each group has at least 3 things: a box of cereal representing their “land,” envelopes to be opened at the beginning of each round (providing various challenges or instructions), and a collection of colored notecards representing various resources or goods that they can trade with others (these can represent many things depending on their ethnography, but some examples are white = salt, green = plant materials, orange = obsidian, and pink = shells).</p>
+<p>All the props cost me just over $100.  The most important props are boxes of cereal.  There are three types of cereal in the simulation, each one of them profoundly symbolic.  Fruit Loops represent a rich, varied, and nutritious diet.  I’m aware of the irony of this, but the multiple colors are what set them apart.  Cocoa Puffs represent luxury consumption goods such as cocoa, coffee, sugar, and tobacco.  Cheerios represent large-scale monocrop cultivation.  Of course, almost as soon as the simulation begins all of the cereals begin to take on different meanings for different people, which is exactly how it should be.</p>
+<p>Each culture also has one sacred item, usually represented by a stuffed animal.  The meanings they attach to this are up to them.</p>
+<p>Populations are adjusted to represent the estimated population of the world in 1450 CE (about 400 million).  The population automatically grows in each interaction, simulating the real world’s population growth so that we end the 2nd to last round with 6.2 billion people.  (The last round is a special “future projection” round in which we try to solve all of the problems we have created.)  Throughout the simulation the population of each group may increase or decrease based on famine, disease, or a shift to a new subsistence pattern (e.g. industrial agriculture would increase the “carrying capacity” and thereby increase the population).</p>
+<p>Based on the ethnographies, I create mobility maps for each group showing where they are able to travel.  Anybody who travels must carry a mobility map with them and cannot go beyond the boundaries that their mobility map sets for them.</p>
+<p>I select 3-5 groups who seem to be on the verge of seeking other areas to explore or colonize.  They are given full mobility to travel the entire world and a separate set of instructions with a box of materials that facilitate the colonization of other lands.  Their materials include colored flags to mark their conquests, various tools and materials to facilitate production of luxury goods, money, and a special map that tells them where certain luxury goods will grow and where they will not (so Cocoa Puffs only grow in certain areas, Fruit Loops grow better in some areas than others, etc.).  I can’t reveal those materials or instructions here because much of the simulation depends on an element of surprise that forces students to find solutions to emerging issues or capitalize on the opportunities given.  Starting in the second round, these three groups are also required to find fossil fuels (represented by yellow notecards) to power their industrial revolution.  They need to turn in one yellow card at the end of each round or they lose half of their hard power.  There are not enough yellow cards in the room to last until the end of the last round (representing 100 years into the future).</p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;selling2.jpg&#8221; is missing.</figcaption></figure>
+<p>Those with money can participate in the world market exchange – a table in the front of the room where groups can exchange money, natural resources and hard power.  Exchange rates change throughout the simulation to simulate technological developments, scarcity, and other factors.</p>
+<p><strong>Hard Power &amp; the Rules of War</strong></p>
+<p>Each culture starts with a certain amount of hard power with which to launch attacks or protect themselves.  Hard power is represented on small cards with numbers ranging from 0 to 1,000,000.  Each culture has as many as 50 hard power cards with different numbers on them.  The total amount of hard power a culture starts with depends on their population, technology, and other relevant cultural factors.  When traveling a student should carry some of this hard power with them either for protection or conquest, however they have to strategize because taking too much depletes the amount of hard power others in the group can carry or could leave the homeland completely unprotected.  Alliances can also be made, allowing one culture to draw on the hard power of the other and vice versa.</p>
+<p>A battle begins when somebody from one culture challenges another.  Both sides quickly decide how much hard power they want to use in the first battle and place these cards in their right hand.  At the count of 3 each side shows the other the hard power they are holding in their right hand.  The side with the most hard power wins the battle and gets all of the hard power expended by the other culture. The war is over when one side surrenders or is completely out of hard power.  Terms of surrender are negotiable between the two warring parties but may include a right to hold on to some hard power, money, land rights, etc.</p>
+<p>The winner occupies the land and then acts as a colonizer or occupier.  The colonizer can tax the people, take the land, force people into labor, or force them to grow different crops.</p>
+<p>Of course, this is where it gets interesting.</p>
+<p>As I said before, I cannot reveal too much, but this is how the simulation has typically gone in the past 3 trials:</p>
+<p>We start by arranging the tables in the room to match our world map as closely as possible:</p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;setting2.jpg&#8221; is missing.</figcaption></figure>
+<p>Emerging colonial powers almost immediately begin exploration and colonization and have colonized most of the world by the end of the second round.</p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;map1.jpg&#8221; is missing.</figcaption></figure>
+<p>Colonizers often attempt to completely transform local economies.  They tax or take the land (the box of Fruit Loops), forcing the local people to work for money to survive.  This not only creates a cheap labor pool, it also creates a market for their exports (Cheerios).  They use the cheap labor to manufacture luxury goods (Cocoa Puffs and Fruit Loop necklaces).</p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;action.jpg&#8221; is missing.</figcaption></figure>
+<p>As the simulation proceeds, the colonies begin to acquire an emerging sense of nationalism and a growing population.  Eventually they overthrow their colonizer, or the colonizer finds it too difficult to manage the colony.  There are often several atrocities during this phase of the simulation that send refugees to other lands.  Several new nation-states also form during this time.</p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;refugees.gif&#8221; is missing.</figcaption></figure>
+<p>Even as processes of decolonization set people &#8220;free,&#8221; they still find that they are dependent on a global system of trade in which they are working for low wages and spending all of their money on goods exported from previous colonial centers.  The world system of the real world maps onto our simulated world:</p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;map6.gif&#8221; is missing.</figcaption></figure>
+<p>Prior to the final round, students are asked to look around at the world they have created.  We take a quick survey to determine how our numbers compare to those of the real world.  Like the real world, over half of the people in our world are working for very little money and struggle to find enough food to eat.  I announce that there are not enough yellow cards to power the fossil fuel economy through the next round.  When they open their envelopes for the final round, they find more problems.</p>
+<p>The last round often inspires valiant efforts to solve the world&#8217;s problems.  Some students try to create expansive alliances with other low-wage laborers to drive wages hire.  Others stage protests and beg for empathy from the colonizers.</p>
+<figure id="attachment_15233" style="max-width: 300px" class="wp-caption aligncenter"><img src="/wp-content/image-upload/missingimage-300x168.png" alt="missing image" class="size-medium wp-image-15233" srcset="/wp-content/image-upload/missingimage-300x168.png 300w, /wp-content/image-upload/missingimage.png 640w" sizes="(max-width: 300px) 100vw, 300px" /><figcaption class="wp-caption-text">Sorry, the image &#8220;protest.jpg&#8221; is missing.</figcaption></figure>
+<p>In our simulation, they have only 10 minutes to think through solutions &#8211; a trivial amount of time.  The solutions we create are likewise trivial.  But the questions the simulation inspires are not.  And if students leave the simulation asking questions they didn&#8217;t ask before the simulation, or begin asking questions in different ways, there is no telling what might happen.  Maybe it will inspire them to keep that clock ticking afterall.</p>
+			</div><!-- .entry-content -->
+	
+		
+	<div class="entry-meta">
+			<span class="categories-links"><a href="/category/how-to/" rel="category tag">How to</a></span><span class="tags-links"><a href="/tag/globalization/" rel="tag">Globalization</a>, <a href="/tag/history/" rel="tag">History</a>, <a href="/tag/pedagogy/" rel="tag">Pedagogy</a>, <a href="/tag/war/" rel="tag">war</a></span>		</div><!-- .entry-meta -->
+		
+	<footer class="entry-meta">
+
+			</footer><!-- .entry-meta -->
+</article><!-- #post -->
+					<nav class="navigation post-navigation" role="navigation">
+		<h1 class="screen-reader-text">Post navigation</h1>
+		<div class="nav-links">
+
+			<a href="/2006/04/09/a-thin-hypothesis-about-fat-people/" rel="prev"><span class="meta-nav">&larr;</span> A Thin Hypothesis About Fat People</a>			<a href="/2006/04/09/questia-suck-or-not-suck/" rel="next">Questia: Suck or Not Suck? <span class="meta-nav">&rarr;</span></a>
+		</div><!-- .nav-links -->
+	</nav><!-- .navigation -->
+					
+<div id="comments" class="comments-area">
+
+			<h2 class="comments-title">
+			14 thoughts on &ldquo;<span>World Simulation Part Two: The Basics</span>&rdquo;		</h2>
+
+		<ol class="comment-list">
+					<li id="comment-4922" class="comment even thread-even depth-1">
+			<article id="div-comment-4922" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-f849ad4f959e874ef6786e3401f457fa-5a42448d087bb' alt='Mike' src='/wp-content/image-upload//gravatar-cache/f849ad4f959e874ef6786e3401f457fa.png' srcset='/wp-content/image-upload//gravatar-cache/f849ad4f959e874ef6786e3401f457fa_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">Anthro Grad Student Guy</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4922">
+							<time datetime="2006-04-09T11:23:11+00:00">
+								April 9, 2006 at 11:23 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>This sounds like this would make a great multiplayer computer game.  (I&#8217;m actually reminded of Civilization or its various knock offs when reading your description.  However unlike these games, the simulation doesn&#8217;t seem assume fixed cultures or fixed nations. At least, based on the map.)</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4932" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-4932" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-4fb2ee2475bfbcf774c3ac8ed9f7fc4e-5a42448d74517' alt='Mike' src='/wp-content/image-upload//gravatar-cache/4fb2ee2475bfbcf774c3ac8ed9f7fc4e.png' srcset='/wp-content/image-upload//gravatar-cache/4fb2ee2475bfbcf774c3ac8ed9f7fc4e_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">orange.</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4932">
+							<time datetime="2006-04-09T17:29:21+00:00">
+								April 9, 2006 at 5:29 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>thx. This was very concrete! I begin to figure it out now. My main understanding problem was connecting  ballroom action with digital visualization, which I falsely had understood to be the basic element of the simulation.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4958" class="comment byuser comment-author-kerim even thread-even depth-1">
+			<article id="div-comment-4958" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-3f733bd06413af380fcd122e4be08dc4at-5a42448dc7143' alt='Mike' src='/wp-content/image-upload//gravatar-cache/3f733bd06413af380fcd122e4be08dc4at.png' srcset='/wp-content/image-upload//gravatar-cache/3f733bd06413af380fcd122e4be08dc4at_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn"><a href='http://keywords.oxus.net/' rel='external nofollow' class='url'>Kerim</a></b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4958">
+							<time datetime="2006-04-10T05:09:48+00:00">
+								April 10, 2006 at 5:09 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>One of the criticisms of Dependency/World System theory is that it over emphasizes the Colonizer/Colonized relationship and doesn&#8217;t pay enough attention to the specific forms of exploitative power relationships that exist/emerge within the colony. Now, I love using books like <em>Global Rift</em> to teach the basics of World History from a dependency theory perspective before going into a Subaltern Studies critique, since I think it is important to fully understand dependency theory before one begins to go into the question of how global and local systems of power interrelate &#8230; but I&#8217;m wondering whether it is possible to discuss such questions within the scope of this game?</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4962" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-4962" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-40b026117214791ec4d671d9616319bd-5a42448e1efe7' alt='Mike' src='/wp-content/image-upload//gravatar-cache/40b026117214791ec4d671d9616319bd.png' srcset='/wp-content/image-upload//gravatar-cache/40b026117214791ec4d671d9616319bd_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">Ozma</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4962">
+							<time datetime="2006-04-10T10:14:48+00:00">
+								April 10, 2006 at 10:14 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I had the same reaction as AGSG &#8212; are you a former gamer, Mike (it&#8217;s okay, this is a safe space for such confessions)?  And I wonder how much students&#8217; readiness to get into this simulation has to do with experience with role-playing games where parameters are set out by cards.  </p>
+<p>A question I now have is what kinds of lessons the students take home from the &#8220;stacked deck&#8221;:  is there a way the World Sim can be played out with some sort of harmonious equality of distribution of goods, happiness, &amp; relatively intact ecosystems and so forth as the outcome?  Isn&#8217;t a danger inherent to the rule-setting that they learn a lesson about the inevitability of inequality?  Would there be a way to construct the simulation (and this isn&#8217;t meant to make you pound your head against the wall, as obviously you&#8217;ve put a huge amount of work/thought into the simulation already)  so that a kind of crap outcome for many societies isn&#8217;t a foregone conclusion of the exercise no matter what choices the simulators make?</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4963" class="comment even thread-even depth-1">
+			<article id="div-comment-4963" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-40b026117214791ec4d671d9616319bd-5a42448e60e06' alt='Mike' src='/wp-content/image-upload//gravatar-cache/40b026117214791ec4d671d9616319bd.png' srcset='/wp-content/image-upload//gravatar-cache/40b026117214791ec4d671d9616319bd_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">Ozma</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4963">
+							<time datetime="2006-04-10T10:22:47+00:00">
+								April 10, 2006 at 10:22 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>do there have to be battles?  Couldn&#8217;t cultures interact in, um, another way?  I mean, it seems like the rules are very much like classic rpg rules:  now we have a fight!  if a major part of the simulation is geared toward conflict, of course there will be winners and losers.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4964" class="comment byuser comment-author-mike bypostauthor odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-4964" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-08394643ed27acd54c35b048e66fe6d1-5a42448ea3c47' alt='Mike' src='/wp-content/image-upload//gravatar-cache/08394643ed27acd54c35b048e66fe6d1.png' srcset='/wp-content/image-upload//gravatar-cache/08394643ed27acd54c35b048e66fe6d1_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn"><a href='http://www-personal.ksu.edu/~mwesch' rel='external nofollow' class='url'>Mike</a></b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4964">
+							<time datetime="2006-04-10T11:47:36+00:00">
+								April 10, 2006 at 11:47 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Kerim, it sounds like we approach this subject in very similar ways.  I did not get into this in this post, but the great thing about the simulation is that it actually does get into how global and local systems of power interrelate.  For example, oftentimes a few members of a group will become the intermediaries between the colonizer and the local people.  These intermediaries often become “proximate colonizers” (to use a term from Gewertz and Errington &#8211; former guest bloggers here) and recreate the colonizer/colonized power structure within the colony.  In a more specific example in Spring 2005, several students fled to Evitarcul as refugees, an area that did not start off as a nation-state but formed one in the third round.  The people of Evitarcul put the refugees to work doing the hard labor they had originally been required to do by the circumstances of their colonization.  Evitarcul became a “semi-periphery” between the core and periphery.  </p>
+<p>There are also 2 classes after the actual simulation to discuss the nuances of what occurred.  We discuss the interrelationships of global and local systems of power during that time, using what occurred in the simulation as examples.</p>
+<p>For me, the primary value of the simulation is the questions it raises about how the world works.  As far as I am concerned, the more the simulation is set up wrong, the better it is for learning.  By inviting students to be part of the rule-making process, it forces all of us to ask questions like those Ozma just raised.  “Do there have to be battles?&#8221; is not only a question we can ask about the way we set up the simulation, it is also a question  about our world, both past and present.  </p>
+<p>More to the point of Ozma’s questions, nothing in the rules of the simulation given to students dictates that battles must happen. Students are free to interact and interrelate with others in all kinds of ways beyond battling them. The hard power cards are only in the game in case people want to have a battle.  Without them we would just be left to smackdown-style brawls, and that wouldn’t be good.  </p>
+<p>Rereading my post, I can see where it would seem that battles form the core of the simulation.  In actual practice they are a very small part.  It is just one of the few things that I have to be very clear about in the rules.  Other ways of interacting do not require cards or rules because they are up to the students to invent along the way.  </p>
+<p>“Isn’t a danger inherent to the rule-setting that they learn a lesson about the inevitability of inequality?” is another great question – and a very difficult one.  There is no doubt that we live in a world that is profoundly unequal.  The simulation is attempting to discover the processes that have led to this inequality (both within and between different societies).  If the simulation does not produce inequality, then somehow we missed something in our simulation.  </p>
+<p>I don’t think the lesson is that inequality is inevitable though.  The lesson is that while inequality is not the fault of any one single individual, or even one particular group of individuals, it is in a way the fault of every one of us who in our own small way is contributing to our current global structure of inequality.  This structure is so big that it is invisible.  The simulation tries to bring this structure into one room so we can catch a brief glimpse of it and then begin thinking about how we can start to change it.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4966" class="comment even thread-even depth-1">
+			<article id="div-comment-4966" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-40b026117214791ec4d671d9616319bd-5a42448ef0dd1' alt='Mike' src='/wp-content/image-upload//gravatar-cache/40b026117214791ec4d671d9616319bd.png' srcset='/wp-content/image-upload//gravatar-cache/40b026117214791ec4d671d9616319bd_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">Ozma</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4966">
+							<time datetime="2006-04-10T12:31:15+00:00">
+								April 10, 2006 at 12:31 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>okay &#8212; so the point is to have the world come out the way it *did* come out, not to set up a &#8220;go&#8221; position and see what comes of it, come what may.  It actually makes a good point about historical contingency &#8212; how hard it is to grasp intellectually as, though history may BE contingent as it happens, we only ever experience ONE of its possible outcomes.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4989" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-4989" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-cd56dc00a849e9fce6192243409d59e8-5a42448f537f6' alt='Mike' src='/wp-content/image-upload//gravatar-cache/cd56dc00a849e9fce6192243409d59e8.png' srcset='/wp-content/image-upload//gravatar-cache/cd56dc00a849e9fce6192243409d59e8_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn"><a href='http://alligevel.blogspot.com/' rel='external nofollow' class='url'>Andreas</a></b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4989">
+							<time datetime="2006-04-11T12:00:13+00:00">
+								April 11, 2006 at 12:00 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>With regards to comparing this simulation to computer games, it reminds me of <a href="http://alligevel.blogspot.com/2005/08/world-of-real-lives.html" rel="nofollow">an idea for a MMORPG</a> that I toyed with at one point.</p>
+<p>It seeks to leave the grand-scale Civilization-esque perspective behind and engage the individual player with her own ambitions and talents. My central problem was that it might simply not be fun enough to work as a computer game.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-4992" class="comment byuser comment-author-rex even thread-even depth-1">
+			<article id="div-comment-4992" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-e597b6260ea9faa20016a55de93b8504-5a42448fc41aa' alt='Mike' src='/wp-content/image-upload//gravatar-cache/e597b6260ea9faa20016a55de93b8504.png' srcset='/wp-content/image-upload//gravatar-cache/e597b6260ea9faa20016a55de93b8504_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn"><a href='http://alex.golub.name/log/' rel='external nofollow' class='url'>Rex</a></b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-4992">
+							<time datetime="2006-04-11T13:49:39+00:00">
+								April 11, 2006 at 1:49 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I must admit I myself have always imagined a &#8220;Melanesia: The MMOG&#8221; which involved lots of pig exchange, gender segregation, and occasionaly hunting.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-5355" class="pingback odd alt thread-odd thread-alt depth-1">
+			<div class="comment-body">
+				Pingback: <a href='http://www.roughtheory.org/content/michael-wesch-at-savage-minds/' rel='external nofollow' class='url'>Roughtheory.org &raquo; Michael Wesch at Savage Minds</a> 			</div>
+</li><!-- #comment-## -->
+		<li id="comment-15342" class="comment byuser comment-author-mike bypostauthor even thread-even depth-1">
+			<article id="div-comment-15342" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-08394643ed27acd54c35b048e66fe6d1-5a4244901631d' alt='Mike' src='/wp-content/image-upload//gravatar-cache/08394643ed27acd54c35b048e66fe6d1.png' srcset='/wp-content/image-upload//gravatar-cache/08394643ed27acd54c35b048e66fe6d1_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn"><a href='http://www-personal.ksu.edu/~mwesch' rel='external nofollow' class='url'>Mike</a></b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-15342">
+							<time datetime="2006-07-21T06:22:53+00:00">
+								July 21, 2006 at 6:22 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I just posted one of the shorter &#8220;world history&#8221; videos from the world simulation on <a href="http://www.youtube.com/watch?v=maHYtrC7RSU" rel="nofollow">YouTube</a>.  It is summer vacation here in Kansas so I can safely post the video without worrying about students seeing the secrets and surprises in store for them in the next simulation.  It will only be up for a couple weeks.  Thanks again to all those who joined this conversation back in April.  It helped to make the most recent World Simulation the most successful one yet!  (Unfortunately the video from the most recent sim would not load on YouTube as it is over 20 minutes long.  This is from a previous World Sim.)</p>
+<p><a href="http://www.youtube.com/watch?v=maHYtrC7RSU" rel="nofollow">http://www.youtube.com/watch?v=maHYtrC7RSU</a></p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-39842" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-39842" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-279819ddd8c316fa9dd131939a7e9742-5a42449057963' alt='Mike' src='/wp-content/image-upload//gravatar-cache/279819ddd8c316fa9dd131939a7e9742.png' srcset='/wp-content/image-upload//gravatar-cache/279819ddd8c316fa9dd131939a7e9742_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">Justine Lemos</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-39842">
+							<time datetime="2006-11-15T08:37:23+00:00">
+								November 15, 2006 at 8:37 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Dear Mike:<br />
+Do you have any plans to publish instructions for the World Simulation for use in other Intro to Anthro classes. I teach Intro to Anthro and this sounds like a revolutionary curricullum! Really exciting stuff- I just want to know more, but I understand that you can&#8217;t post it here.<br />
+Best,<br />
+justine lemos<br />
+MA Dance<br />
+MA Anthropology</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-39844" class="comment even thread-even depth-1">
+			<article id="div-comment-39844" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-df36b0a91a12ecfb94b4c32fb4d0ab83-5a424490a2177' alt='Mike' src='/wp-content/image-upload//gravatar-cache/df36b0a91a12ecfb94b4c32fb4d0ab83.png' srcset='/wp-content/image-upload//gravatar-cache/df36b0a91a12ecfb94b4c32fb4d0ab83_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">Michael Wesch</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-39844">
+							<time datetime="2006-11-15T10:02:14+00:00">
+								November 15, 2006 at 10:02 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Hi Justine,<br />
+  Right now I&#8217;m thinking about what the best way to publish the material might be.  I&#8217;m leaning towards the creation of a wiki where I would post all of my materials and then as more people try it they can post comments, revisions, and suggestions.<br />
+  There are lots of upsides to doing a wiki.  The major downside is how it affects my tenure.  If I publish an official manual with a textbook company, it counts as credit towards tenure.  A wiki is less &#8220;countable&#8221;.  Its just one example of how structures may need to change to take advantage of the collaborative possibilities of Web 2.0 technologies.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-39848" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-39848" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-2b94e3641ff83a323dc402d2df8a3c4c-5a424490e93b0' alt='Mike' src='/wp-content/image-upload//gravatar-cache/2b94e3641ff83a323dc402d2df8a3c4c.png' srcset='/wp-content/image-upload//gravatar-cache/2b94e3641ff83a323dc402d2df8a3c4c_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn">Justine Lemos</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-39848">
+							<time datetime="2006-11-15T11:37:55+00:00">
+								November 15, 2006 at 11:37 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Mike:<br />
+Thank you for the prompt reply. Any way you distribute the information- I think it will be an extremely useful format for teaching. I think having an element of interaction between instructors using the format would be great. I especially like the idea of being able to post comments etc. Perhaps you can develop a structure that will result in both a published manuscript of &#8220;instructions&#8221; and a wiki site- so you get the tenure credit and the benefits of the web?<br />
+I was also wondering if you have incorporated disease into the simulation? I would think it might be interesting if some populations had disease immunity and others could contract disease depending upon where they decided to explore or colonize?<br />
+I just really like this format that has students ACTIVELY involved in the process of learning. It gives me so many great ideas&#8230;<br />
+Best,<br />
+justine</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-47675" class="comment even thread-even depth-1">
+			<article id="div-comment-47675" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img id='grav-e5758f2d1e63335a493b5f1d6bffe216-5a4244913a486' alt='Mike' src='/wp-content/image-upload//gravatar-cache/e5758f2d1e63335a493b5f1d6bffe216.png' srcset='/wp-content/image-upload//gravatar-cache/e5758f2d1e63335a493b5f1d6bffe216_2x.png 2x' class='avatar avatar-74 photo grav-hashed grav-hijack' height='74' width='74' />						<b class="fn"><a href='http://www.geog.mcgill.ca/faculty/peterson/' rel='external nofollow' class='url'>Garry Peterson</a></b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/2006/04/09/world-simulation-part-two-the-basics/#comment-47675">
+							<time datetime="2007-01-18T12:19:12+00:00">
+								January 18, 2007 at 12:19 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>The course sounds fantastic.  Now that you have run the class several times, do you do get the students to do comparisons of the outcomes between different classes?  It could be a way to expand people&#8217;s thinking.</p>
+<p>Re: publishing the material</p>
+<p>One possibility would be an interdisciplinary web-journal such as Ecology and Society.  </p>
+<p><a href="http://www.ecologyandsociety.org/" rel="nofollow">http://www.ecologyandsociety.org/</a></p>
+<p>You could write an article on the course and then link to a wiki.  The journal is focussed on people nature interactions &#8211; and has published a number of articles on transciplinary courses, as well as using models as tools for learning.</p>
+<p>e.g.<br />
+<a href="http://www.ecologyandsociety.org/viewissue.php?sf=25" rel="nofollow">http://www.ecologyandsociety.org/viewissue.php?sf=25</a></p>
+<p><a href="http://www.ecologyandsociety.org/viewissue.php?sf=12" rel="nofollow">http://www.ecologyandsociety.org/viewissue.php?sf=12</a></p>
+<p>I suspect they would be very interested in your course.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+</li><!-- #comment-## -->
+		<li id="comment-51137" class="pingback odd alt thread-odd thread-alt depth-1">
+			<div class="comment-body">
+				Pingback: <a href='http://cguy.org/blog/2007/02/08/critique-de-limperialisme-bio-culturel-du-jeu-civilization/' rel='external nofollow' class='url'>blog.cguy.org &raquo; Critique de l&#8217;impérialisme bio-culturel du jeu Civilization</a> 			</div>
+</li><!-- #comment-## -->
+		</ol><!-- .comment-list -->
+
+		
+				<p class="no-comments">Comments are closed.</p>
+		
+	
+	
+</div><!-- #comments -->
+			
+		</div><!-- #content -->
+	</div><!-- #primary -->
+
+
+		</div><!-- #main -->
+		<footer id="colophon" class="site-footer" role="contentinfo">
+				<div id="secondary" class="sidebar-container" role="complementary">
+		<div class="widget-area">
+			<aside id="search-2" class="widget widget_search"><form role="search" method="get" class="search-form" action="/">
+				<label>
+					<span class="screen-reader-text">Search for:</span>
+					<input type="search" class="search-field" placeholder="Search &hellip;" value="" name="s" />
+				</label>
+				<input type="submit" class="search-submit" value="Search" />
+			</form></aside>		<aside id="recent-posts-2" class="widget widget_recent_entries">		<h3 class="widget-title">Recent Posts</h3>		<ul>
+											<li>
+					<a href="/2017/11/28/savage-minds-is-dead-long-live-anthrodendum/">Savage Minds is dead! Long live anthro{dendum}!</a>
+									</li>
+											<li>
+					<a href="/2017/11/21/on-the-90th-anniversary-of-the-first-european-crossing-of-new-guinea-explorer-benedict-allen-claims-to-have-done-it-for-the-first-time/">On the 90th Anniversary of the First European Crossing Of New Guinea, &#8220;Explorer&#8221; Benedict Allen Claims to Have Done It For The First Time</a>
+									</li>
+											<li>
+					<a href="/2017/11/15/three-places-to-avoid-if-youre-new-to-anthropology/">Three Places to Avoid if You’re New to Anthropology</a>
+									</li>
+											<li>
+					<a href="/2017/11/13/the-end-of-the-capitalist-white-supremacist-heteropatriarchal-hate-full-order-of-the-world-a-survival-guide/">The end of (the capitalist white supremacist heteropatriarchal hate-full order of) the world, a survival guide:</a>
+									</li>
+											<li>
+					<a href="/2017/11/11/bidding-bon-voyage-to-la-pensee-sauvage-why-the-savage-minds-name-change-couldnt-come-soon-enough-2/">Bidding &#8220;bon voyage&#8221; to la pensée sauvage: Why the &#8220;Savage Minds&#8221; name change couldn&#8217;t come soon enough</a>
+									</li>
+											<li>
+					<a href="/2017/11/03/othered-by-anthropology-being-a-student-of-color-in-anglo-cized-academia/">Othered by Anthropology: Being a Student of Color in Anglo-cized Academia</a>
+									</li>
+											<li>
+					<a href="/2017/11/01/enchantment-as-methodology/">Enchantment as Methodology</a>
+									</li>
+											<li>
+					<a href="/2017/10/28/metoo-a-crescendo-in-the-discourse-about-sexual-harassment-fieldwork-and-the-academy-part-2/">#MeToo: A Crescendo in the Discourse about Sexual Harassment, Fieldwork, and the Academy (Part 2)</a>
+									</li>
+											<li>
+					<a href="/2017/10/24/metoo-a-crescendo-in-the-discourse-about-sexual-harassment-fieldwork-and-the-academy-part-1/">#MeToo: A Crescendo in the Discourse about Sexual Harassment, Fieldwork, and the Academy (Part 1)</a>
+									</li>
+											<li>
+					<a href="/2017/10/23/takedown-notice-aaa/">About that takedown notice from the AAA</a>
+									</li>
+					</ul>
+		</aside><aside id="categories-399343633" class="widget widget_categories"><h3 class="widget-title">Categories</h3><form action="/" method="get"><label class="screen-reader-text" for="cat">Categories</label><select  name='cat' id='cat' class='postform' >
+	<option value='-1'>Select Category</option>
+	<option class="level-0" value="212">Annual Highlights</option>
+	<option class="level-0" value="361">anthropologies</option>
+	<option class="level-0" value="54">April Fools</option>
+	<option class="level-0" value="80">Around the Web</option>
+	<option class="level-0" value="34">Blog post</option>
+	<option class="level-0" value="216">Book review</option>
+	<option class="level-0" value="214">Conference Notes</option>
+	<option class="level-0" value="357">Events</option>
+	<option class="level-0" value="356">Film Review</option>
+	<option class="level-0" value="232">Guest blogger</option>
+	<option class="level-0" value="44">How to</option>
+	<option class="level-0" value="215">Interviews</option>
+	<option class="level-0" value="81">Invited post</option>
+	<option class="level-0" value="181">Open thread</option>
+	<option class="level-0" value="1930">Reader Letters</option>
+	<option class="level-0" value="57">Reading circle</option>
+	<option class="level-0" value="2">Site News</option>
+	<option class="level-0" value="358">SMOPS</option>
+	<option class="level-0" value="360">Writers&#8217; Workshop</option>
+</select>
+</form>
+<script type='text/javascript'>
+/* <![CDATA[ */
+(function() {
+	var dropdown = document.getElementById( "cat" );
+	function onCatChange() {
+		if ( dropdown.options[ dropdown.selectedIndex ].value > 0 ) {
+			dropdown.parentNode.submit();
+		}
+	}
+	dropdown.onchange = onCatChange;
+})();
+/* ]]> */
+</script>
+
+</aside><aside id="tag_cloud-4" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><ul class='wp-tag-cloud' role='list'>
+	<li><a href="/tag/aaa/" class="tag-cloud-link tag-link-55 tag-link-position-1" style="font-size: 17.7142857143pt;" aria-label="AAA (193 items)">AAA</a></li>
+	<li><a href="/tag/academia/" class="tag-cloud-link tag-link-3 tag-link-position-2" style="font-size: 22pt;" aria-label="Academia (387 items)">Academia</a></li>
+	<li><a href="/tag/anthropology-and-writing/" class="tag-cloud-link tag-link-553 tag-link-position-3" style="font-size: 9pt;" aria-label="anthropology and writing (47 items)">anthropology and writing</a></li>
+	<li><a href="/tag/around-the-web-2/" class="tag-cloud-link tag-link-691 tag-link-position-4" style="font-size: 12pt;" aria-label="around the web (77 items)">around the web</a></li>
+	<li><a href="/tag/bibliomania/" class="tag-cloud-link tag-link-38 tag-link-position-5" style="font-size: 10.1428571429pt;" aria-label="Bibliomania (57 items)">Bibliomania</a></li>
+	<li><a href="/tag/blog-post/" class="tag-cloud-link tag-link-1629 tag-link-position-6" style="font-size: 10.5714285714pt;" aria-label="Blog post (61 items)">Blog post</a></li>
+	<li><a href="/tag/books-and-articles/" class="tag-cloud-link tag-link-36 tag-link-position-7" style="font-size: 15.1428571429pt;" aria-label="Books and Articles (128 items)">Books and Articles</a></li>
+	<li><a href="/tag/culture-notes/" class="tag-cloud-link tag-link-5 tag-link-position-8" style="font-size: 12.4285714286pt;" aria-label="Culture Notes (82 items)">Culture Notes</a></li>
+	<li><a href="/tag/digital-media/" class="tag-cloud-link tag-link-218 tag-link-position-9" style="font-size: 10.1428571429pt;" aria-label="digital media (57 items)">digital media</a></li>
+	<li><a href="/tag/dissemination/" class="tag-cloud-link tag-link-41 tag-link-position-10" style="font-size: 13.2857142857pt;" aria-label="dissemination (95 items)">dissemination</a></li>
+	<li><a href="/tag/east-asia/" class="tag-cloud-link tag-link-10 tag-link-position-11" style="font-size: 10.4285714286pt;" aria-label="East Asia (59 items)">East Asia</a></li>
+	<li><a href="/tag/ethics/" class="tag-cloud-link tag-link-68 tag-link-position-12" style="font-size: 10.8571428571pt;" aria-label="Ethics (63 items)">Ethics</a></li>
+	<li><a href="/tag/ethnography/" class="tag-cloud-link tag-link-47 tag-link-position-13" style="font-size: 16.7142857143pt;" aria-label="Ethnography (164 items)">Ethnography</a></li>
+	<li><a href="/tag/experiments/" class="tag-cloud-link tag-link-67 tag-link-position-14" style="font-size: 8pt;" aria-label="experiments (40 items)">experiments</a></li>
+	<li><a href="/tag/field-reports/" class="tag-cloud-link tag-link-4 tag-link-position-15" style="font-size: 8pt;" aria-label="Field Reports (40 items)">Field Reports</a></li>
+	<li><a href="/tag/fieldwork/" class="tag-cloud-link tag-link-104 tag-link-position-16" style="font-size: 14pt;" aria-label="Fieldwork (105 items)">Fieldwork</a></li>
+	<li><a href="/tag/film/" class="tag-cloud-link tag-link-48 tag-link-position-17" style="font-size: 11.4285714286pt;" aria-label="Film (69 items)">Film</a></li>
+	<li><a href="/tag/gender/" class="tag-cloud-link tag-link-27 tag-link-position-18" style="font-size: 10.8571428571pt;" aria-label="Gender (64 items)">Gender</a></li>
+	<li><a href="/tag/history/" class="tag-cloud-link tag-link-51 tag-link-position-19" style="font-size: 8pt;" aria-label="History (40 items)">History</a></li>
+	<li><a href="/tag/history-of-anthropology/" class="tag-cloud-link tag-link-50 tag-link-position-20" style="font-size: 15.1428571429pt;" aria-label="History of Anthropology (129 items)">History of Anthropology</a></li>
+	<li><a href="/tag/internet/" class="tag-cloud-link tag-link-228 tag-link-position-21" style="font-size: 8.14285714286pt;" aria-label="internet (41 items)">internet</a></li>
+	<li><a href="/tag/in-the-press/" class="tag-cloud-link tag-link-7 tag-link-position-22" style="font-size: 19.1428571429pt;" aria-label="In the Press (243 items)">In the Press</a></li>
+	<li><a href="/tag/language/" class="tag-cloud-link tag-link-1628 tag-link-position-23" style="font-size: 11.8571428571pt;" aria-label="Language (75 items)">Language</a></li>
+	<li><a href="/tag/media-studies/" class="tag-cloud-link tag-link-74 tag-link-position-24" style="font-size: 9pt;" aria-label="media studies (47 items)">media studies</a></li>
+	<li><a href="/tag/method/" class="tag-cloud-link tag-link-37 tag-link-position-25" style="font-size: 10.1428571429pt;" aria-label="Method (56 items)">Method</a></li>
+	<li><a href="/tag/methodology/" class="tag-cloud-link tag-link-59 tag-link-position-26" style="font-size: 10.7142857143pt;" aria-label="Methodology (62 items)">Methodology</a></li>
+	<li><a href="/tag/military-violence-conflict/" class="tag-cloud-link tag-link-221 tag-link-position-27" style="font-size: 8.28571428571pt;" aria-label="Military violence conflict (42 items)">Military violence conflict</a></li>
+	<li><a href="/tag/north-america/" class="tag-cloud-link tag-link-16 tag-link-position-28" style="font-size: 13.1428571429pt;" aria-label="North America (93 items)">North America</a></li>
+	<li><a href="/tag/open-access/" class="tag-cloud-link tag-link-370 tag-link-position-29" style="font-size: 18.7142857143pt;" aria-label="open access (228 items)">open access</a></li>
+	<li><a href="/tag/pacific/" class="tag-cloud-link tag-link-19 tag-link-position-30" style="font-size: 12.1428571429pt;" aria-label="Pacific (79 items)">Pacific</a></li>
+	<li><a href="/tag/pedagogy/" class="tag-cloud-link tag-link-29 tag-link-position-31" style="font-size: 15.4285714286pt;" aria-label="Pedagogy (133 items)">Pedagogy</a></li>
+	<li><a href="/tag/political-economy/" class="tag-cloud-link tag-link-256 tag-link-position-32" style="font-size: 10.2857142857pt;" aria-label="political economy (58 items)">political economy</a></li>
+	<li><a href="/tag/politics/" class="tag-cloud-link tag-link-64 tag-link-position-33" style="font-size: 12.1428571429pt;" aria-label="Politics, government, power (79 items)">Politics, government, power</a></li>
+	<li><a href="/tag/popular-culture/" class="tag-cloud-link tag-link-75 tag-link-position-34" style="font-size: 8.14285714286pt;" aria-label="Popular Culture (41 items)">Popular Culture</a></li>
+	<li><a href="/tag/public-anthropology/" class="tag-cloud-link tag-link-40 tag-link-position-35" style="font-size: 17.4285714286pt;" aria-label="Public Anthropology (184 items)">Public Anthropology</a></li>
+	<li><a href="/tag/race/" class="tag-cloud-link tag-link-26 tag-link-position-36" style="font-size: 13.5714285714pt;" aria-label="Race, genetics (99 items)">Race, genetics</a></li>
+	<li><a href="/tag/regions/" class="tag-cloud-link tag-link-9 tag-link-position-37" style="font-size: 8.14285714286pt;" aria-label="Regions (41 items)">Regions</a></li>
+	<li><a href="/tag/technology/" class="tag-cloud-link tag-link-30 tag-link-position-38" style="font-size: 16.8571428571pt;" aria-label="Technology (170 items)">Technology</a></li>
+	<li><a href="/tag/theory/" class="tag-cloud-link tag-link-6 tag-link-position-39" style="font-size: 15.8571428571pt;" aria-label="Theory (145 items)">Theory</a></li>
+	<li><a href="/tag/the-other-three-fields/" class="tag-cloud-link tag-link-39 tag-link-position-40" style="font-size: 9.71428571429pt;" aria-label="The Other Three Fields (53 items)">The Other Three Fields</a></li>
+	<li><a href="/tag/analytic-categories/" class="tag-cloud-link tag-link-24 tag-link-position-41" style="font-size: 9.14285714286pt;" aria-label="Topics (48 items)">Topics</a></li>
+	<li><a href="/tag/visual-anthropology/" class="tag-cloud-link tag-link-78 tag-link-position-42" style="font-size: 8.71428571429pt;" aria-label="Visual Anthropology (45 items)">Visual Anthropology</a></li>
+	<li><a href="/tag/war/" class="tag-cloud-link tag-link-179 tag-link-position-43" style="font-size: 18pt;" aria-label="war (201 items)">war</a></li>
+	<li><a href="/tag/websites/" class="tag-cloud-link tag-link-35 tag-link-position-44" style="font-size: 16.7142857143pt;" aria-label="Websites (164 items)">Websites</a></li>
+	<li><a href="/tag/writing/" class="tag-cloud-link tag-link-275 tag-link-position-45" style="font-size: 10.7142857143pt;" aria-label="Writing (62 items)">Writing</a></li>
+</ul>
+</div>
+</aside><aside id="meta-3" class="widget widget_meta"><h3 class="widget-title">Meta</h3>			<ul>
+						<li><a href="/wp-login.php">Log in</a></li>
+			<li><a href="/feed/">Entries <abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="/comments/feed/">Comments <abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="https://wordpress.org/" title="Powered by WordPress, state-of-the-art semantic personal publishing platform.">WordPress.org</a></li>			</ul>
+			</aside>		</div><!-- .widget-area -->
+	</div><!-- #secondary -->
+
+			<div class="site-info">
+								<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Savage Minds</span> <a xmlns:cc="http://creativecommons.org/ns#" href="/" property="cc:attributionName" rel="cc:attributionURL">/</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+				<p>Site design by <a href="http://kerim.oxus.net/">P. Kerim Friedman</a>, based on the default <a href="http://wordpress.org/themes/twentythirteen">TwentyThirteen</a> theme for Wordpress.</p> 
+				<p>Header image is <a href="http://commons.wikimedia.org/wiki/File:Anton_Mollis_Stiefm%C3%BCtterchen.jpg">Stiefmütterchen</a> by the painter Anton Mollis (1830-1850) and is available in the public domain.</p>
+			</div><!-- .site-info -->
+		</footer><!-- #colophon -->
+	</div><!-- #page -->
+
+					<script type='text/javascript'><!--
+			var seriesdropdown = document.getElementById("orgseries_dropdown");
+			if (seriesdropdown) {
+			 function onSeriesChange() {
+					if ( seriesdropdown.options[seriesdropdown.selectedIndex].value != ( 0 || -1 ) ) {
+						location.href = "/series/"+seriesdropdown.options[seriesdropdown.selectedIndex].value;
+					}
+				}
+				seriesdropdown.onchange = onSeriesChange;
+			}
+			--></script>
+			<script type='text/javascript' src='/wp-includes/js/imagesloaded.min.js?ver=3.2.0'></script>
+<script type='text/javascript' src='/wp-includes/js/masonry.min.js?ver=3.3.2'></script>
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery.masonry.min.js?ver=3.1.2b'></script>
+<script type='text/javascript' src='/wp-content/themes/twentythirteen/js/functions.js?ver=20160717'></script>
+<script type='text/javascript' src='/wp-includes/js/wp-embed.min.js?ver=4.9.1'></script>
+</body>
+</html>

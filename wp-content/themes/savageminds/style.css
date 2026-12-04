@@ -1,0 +1,639 @@
+/*
+Theme Name: Savage Minds
+Template: twentythirteen
+Author: Kerim
+Version: 1.0
+Updated: 2013-12-28 10:32:27
+*/
+
+@charset "UTF-8";
+@import url('/wp-content/themes/twentythirteen/style.css');
+@import url(https://fonts.googleapis.com/css?family=Vollkorn);
+@import url(https://fonts.googleapis.com/css?family=Raleway:300,600);
+
+/* Color Notes
+
+Darker Green #5E673C
+Even darker Green: #3C442C
+Purple: #633341
+lighter purple: #7B3D54
+
+*/
+
+
+/*********************** Spacing fixes */
+
+
+/*Increase width - original max-width 604 px*/
+
+.entry-header, .entry-content, .entry-summary, .entry-meta, .author-info, .comments-title, .comment-list, .comment-reply-title, .must-log-in, .comment-respond .comment-form, .comment-respond iframe {
+	margin: 0 auto;
+	max-width: 804px;
+	width: 100%;
+}
+
+.site-content {
+margin-top: 40px;
+}
+
+.entry-content {
+	margin-top: 20px;
+}
+
+.author-avatar .avatar {
+	float: left;
+	margin: 0 20px 5px 0;
+}
+
+.leave-reply {
+	margin-right: 10px;
+}
+
+.site-title {
+	display: inline-block;
+	padding: 10px;
+	margin-top: 58px;
+}
+
+.site-description {
+	display: inline-block;
+	float: left;
+/* May not work in IE8 */
+	padding: 7px;
+	margin-top: 5px;
+	margin-left: 5px;
+	letter-spacing:0.15em
+}
+
+.site-main .sidebar-container {
+	top: 40px;
+}
+
+.hentry {
+	padding: 10px 0;
+}
+
+.must-log-in {
+margin-bottom: 20px;
+}
+
+.single .author-info {
+    padding: 30px 0px 0px;
+}
+
+.more-link {
+display: block;
+margin-top: 10px;
+}
+
+.entry-meta {
+margin-top: 10px;
+}
+
+.comment-reply-title {
+    font-size: 24px;
+}
+
+.site-info {
+word-wrap: break-word;
+}
+
+.sidebar .site-footer p {
+    text-align: left;
+}
+
+.site-footer p {
+    text-align: center;
+}
+
+
+/*********************** Hide elements */
+.recent-comment-author {
+	background: none;
+	padding-right: 0;
+}
+
+/*********************** typography fixes */
+
+h1, h1 a:link, h1 a:visited {
+	font-family: Vollkorn;
+	font-weight: 400;
+	font-style: normal;
+}
+
+h2, h2 a:link, h2 a:visited {
+	font-family: Vollkorn;
+	font-weight: 400;
+	font-style: normal;
+	font-size: 22px;
+}
+
+p {
+    font-family: Raleway;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 19px;
+}
+
+.nav-menu li a:link {
+font-weight: 400;
+}
+
+.entry-title {
+font-size: 38px;
+}
+
+.site-description {
+	font-family: Vollkorn;
+	font-weight: 100;
+	font-style: italic;
+	font-size: 18px;
+}
+
+.site-blurb {
+	font-family: Raleway;
+	font-weight: 600;
+	font-style: normal;
+	font-size: 18px;
+}
+
+.author-bio {
+	font-size: 16px;
+}
+
+.entry-content a, .comment-content a, more-link a {
+	font-weight: 700;
+}
+
+.widget .widget-title {
+	font-family: Vollkorn;
+	font-weight: 300;
+	font-style: normal;
+}
+
+.widget p, .widget .textwidget {
+	font-size: 14px;
+	font-family: "Source Sans Pro", Helvetica, sans-serif;
+	font-weight: normal;
+}
+
+.site-footer p {
+	font-family: "Source Sans Pro", Helvetica, sans-serif;
+	color: rgb(104,103,88);
+	font-size: 14px;
+	font-weight: 500;
+	margin-top: 10px;
+	margin-bottom: 0;
+}
+
+.site-footer a {
+	font-family: "Source Sans Pro", Helvetica, sans-serif;
+	color: #7B3D54;
+	font-size: 14px;
+	text-align: left;
+}
+
+.entry-content {
+	-webkit-hyphens: manual;
+	-moz-hyphens:    manual;
+	-ms-hyphens:     manual;
+	hyphens:         manual;
+	word-wrap: normal;
+}
+
+/*********************** color fixes */
+
+/* This addresses the problem with a shadow element */
+.site-title {
+	text-shadow: 0 0 .1em #fff, 0 0 .1em #fff, 0 0 .1em #fff, 0 0 .1em #fff;
+	color: #000;
+}
+
+/* This addresses the problem with a semi-transparent box. May not work in older browsers or IE. */
+
+.site-description {
+	color: #fff !important;
+	background: rgb(54,25,25);
+	/* Fall-back for browsers that don't support rgba */
+	background: rgba(54,25,25,.5);
+}
+
+.site-blurb {
+	color: #5E673C;
+	text-decoration: none;
+}
+
+.home-link .site-title:hover {
+	text-shadow: 0 0 .2em #fff, 0 0 .2em #fff, 0 0 .2em #fff, 0 0 .2em #fff;
+	color: #000;
+	text-decoration: none;
+}
+
+.entry-meta a:hover, .entry-content a, .comment-content a, .navigation a, .entry-title a:hover, .widget a, .comment-body a:hover, .entry-meta .author a, .must-log-in a {
+	color: #7B3D54;
+	text-decoration: none;
+}
+
+.entry-meta a, .entry-content a:hover, .comment-content a:hover, .navigation a:hover, .comment-author .fn, .comment-author .url, .comment-reply-link, .comment-reply-login, .widget a:hover, .comment-body a, .entry-meta .author a:hover, .must-log-in a:hover {
+	color: #8EB38B;
+	text-decoration: none;
+}
+
+.entry-title a {
+	color: #000;
+	text-decoration: none;
+}
+
+.site-footer .sidebar-container {
+	background-color: #3C442C;
+}
+
+.site-footer .widget a {
+	color: #D1A737;
+}
+
+.site-footer .widget a:hover {
+	color: #fff;
+}
+
+.paging-navigation .meta-nav {
+	background-color: #7B3D54;
+	border-radius: 50%;
+	color: rgb(255,255,255);
+	display: inline-block;
+	font-size: 26px;
+	padding: 3px 0 8px;
+	text-align: center;
+	width: 50px;
+}
+
+.nav-menu li:hover > a, .nav-menu li a:hover {
+	background-color: #7B3D54;
+	color: rgb(255,255,255);
+}
+
+.archive-title a { 
+	color: #7B3D54;
+}
+
+.archive-title a:hover { 
+	color: rgb(234, 150, 41);
+	text-decoration: none;
+}
+
+button, input[type="submit"], input[type="button"], input[type="reset"] {
+    background: #7B3D54;
+    border-width: 0;
+    border-style: none;
+    color: rgb(255, 255, 255);
+    display: inline-block;
+    padding: 8px 14px 8px;
+    text-decoration: none;
+}
+
+button:hover, button:focus, input[type="submit"]:hover, input[type="button"]:hover, input[type="reset"]:hover, input[type="submit"]:focus, input[type="button"]:focus, input[type="reset"]:focus {
+    background: rgb(234, 150, 41);
+    outline: medium none;
+}
+
+/*********************** Misc Fixes */
+
+/* Video - legacy CSS used for the first 9 months of 2014 */
+a:link, a:visited {
+	font-weight: bold;
+}
+
+.video-container {
+	position: relative;
+	padding-bottom: 56.25%;
+	padding-top: 30px;
+	height: 0;
+	overflow: hidden;
+	margin-bottom: 30px;
+}
+
+.video-container iframe,  
+.video-container object,  
+.video-container embed {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* Images - code to make sure captions work correctly */
+figure.wp-caption.alignnone,
+	img.alignnone, figure.wp-caption.alignnone a img {
+	width: 100% !important;
+	margin: auto;
+}
+
+figcaption.wp-caption-text {
+	color: #220e10 !important;
+	font-size: 14px !important;
+	font-style: normal !important;
+	font-weight: 300 !important;
+	text-align: left !important;
+	max-width: 100% !important;
+	width: auto !important;
+	margin-top: 0 !important;
+	margin-Right: 0 !important;
+	margin-Left: 0 !important;
+	margin-bottom: 10px !important;
+}
+
+/* Series meta data styling */
+.seriesmeta {
+	background-color: #f7f5e7 !important;
+	margin-bottom: 10px !important;
+	padding: 7px !important;
+	text-align: center !important;
+	font-size: 16px !important;
+}
+
+/* JP Related Posts styling */
+div#jp-relatedposts div.jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-title a {
+	color: rgb(123,61,84);
+	font-family: 'Source Sans Pro', Helvetica, sans-serif;
+	font-size: 16px;
+	font-weight: bold;
+	height: auto;
+	line-height: 24px;
+	filter: alpha(opacity=100);
+	-moz-opacity: 1;
+	opacity: 1;
+}
+
+div#jp-relatedposts div.jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-title a:hover {
+	text-decoration: none;
+	color: #8EB38B;
+}
+
+div#jp-relatedposts div.jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-context {
+	filter: alpha(opacity=100);
+	-moz-opacity: 1;
+	opacity: 1;
+}
+
+div#jp-relatedposts div.jp-relatedposts-items-visual .jp-relatedposts-post {
+	padding-right: 20px;
+/*cursor: pointer;*/
+	filter: alpha(opacity=100);
+	-moz-opacity: 1;
+	opacity: 1;
+}
+
+div#jp-relatedposts div.jp-relatedposts-items div.jp-relatedposts-post:hover .jp-relatedposts-post-title a {
+	text-decoration: none;
+}
+
+div#jp-relatedposts div.jp-relatedposts-items-visual h4.jp-relatedposts-post-title, div#jp-relatedposts div.jp-relatedposts-items p {
+	font-size: 16px;
+	line-height: 20px;
+	margin: 0;
+}
+
+.jp-relatedposts-post-context {
+	color: #fff;
+}
+
+/* author meta link colors */
+.author-info a {
+	color: rgb(123,61,84);
+}
+
+.author-info a:hover {
+	color: #8EB38B;
+}
+
+/* fix social media hover */
+.main-navigation .nav-social-facebook:hover, .main-navigation .nav-social-twitter:hover {
+	background-color: #7B3D54;
+}
+
+/* Improved Sub-headers */
+.entry-content h2 {
+	font-size: 22px;
+	margin: 10px 0;
+	font-weight: 600;
+	font-family: Raleway;
+}
+
+.entry-content h3 {
+	font-size: 22px;
+	margin: 10px 0;
+	font-weight: 300;
+	font-family: Raleway;
+	font-variant: small-caps;
+}
+
+/*********************** About box widget */
+
+
+.widget-area #text-399390436 h3.widget-title:after {  
+padding-left: 20px;
+	content: url(/wp-content/themes/savageminds/pansy-Avatar.png);
+	vertical-align: -50%;
+}
+
+.widget-area #text-399390436 h3.widget-title {  
+margin-bottom: 0px;
+}
+
+
+/*********************** Media Query Fixes */
+
+/* Social Icons */
+
+@media (min-width: 600px) {
+.main-navigation .nav-social-facebook {  
+width: 30px;
+	background: url(/wp-content/themes/savageminds/facebook.png) no-repeat center;
+}
+
+.main-navigation .nav-social-twitter { 
+width: 30px;
+	background: url(/wp-content/themes/savageminds/twitter.png) no-repeat center;
+}
+
+.nav-social-facebook a {
+	opacity: 0;
+}
+
+.nav-social-twitter a {
+	opacity: 0;
+	}
+
+}
+
+/* Menu Spacing */
+
+@media (min-width: 359px) {
+.nav-menu li a {
+	padding: 15px 13px;
+}
+}
+@media (min-width: 767px) {
+.nav-menu li a {
+	padding: 15px 18px;
+}
+}
+
+@media (max-width: 999px) {
+	.entry-header, .entry-content, .entry-summary, .entry-meta, .author-info, .comments-title,.comment-list, .comment-reply-title, .must-log-in, .comment-respond .comment-form, .comment-respond iframe {
+		margin: 0 auto;
+		max-width: 604px;
+		width: 100%;
+	}
+
+	.entry-meta {
+	margin-bottom: 20px;
+	}
+	
+.must-log-in {
+margin-bottom: 20px;
+}
+
+}
+/* footer */
+
+@media (max-width: 999px) {
+
+.site-info {
+	width: 90%;
+	position: relative;
+	left: 10px;
+word-wrap: break-word;
+}
+
+}
+
+@media (min-width: 1000px) {
+.sidebar .site-info {
+	max-width: 600px;
+	position: relative;
+	margin-left: 80px;
+word-wrap: break-word;
+}
+
+}
+
+@media (min-width: 1299px) {
+.sidebar .site-info {
+	max-width: 800px;
+	position: relative;
+	margin-left: 80px;
+word-wrap: break-word;
+}
+
+}
+
+@media (max-width: 320px) {
+	.site-title {
+		font-size: 38px;
+		margin-top: 30px;
+	}
+	
+	.site-header {
+		background-size: auto 150px !important;
+}
+
+}
+@media (max-width: 766px) {
+	
+	.site-title {
+		font-size: 38px;
+		margin-top: 10px;
+		padding-bottom: 0;
+	}
+	
+	.site-header {
+		background-size: auto 250px !important;
+}
+
+
+	.leave-reply {
+		margin-bottom: 20px !important;
+	}
+	
+
+.site-description {
+	display: inline-block !important;
+	font-size: 14px;
+	letter-spacing:0.1em;
+	clear: both !important;
+	float: none !important;
+padding: 7px;
+margin-top: 5px;
+margin-left: 5px;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+
+.navbar {
+	margin-top: 10px;
+}
+
+.entry-title, .format-chat .entry-title, .format-image .entry-title, .format-gallery .entry-title, .format-video .entry-title {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+p {
+    font-size: 17px !important;
+    }
+
+.archive-title, .comments-title {
+    font-size: 24px;
+	}
+	
+.entry-meta {
+	margin-bottom: 10px;
+	}
+	
+.entry-meta > span {
+		display: inline-block;
+		float: left;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		padding-right: 0;
+		padding-left: 20px;
+		max-width: 604px;
+		width: 100%;
+    }
+    
+.entry-meta .leave-reply {
+	display: inline-block;
+     float: left;
+     margin-left: 20px;
+     padding-right: 20px;
+    max-width: 604px;
+    width: 100%;
+    }
+    
+.entry-meta > span:last-child {
+		display: inline-block;
+		float: left;
+		padding-right: 20px;
+		margin: 0 !important;
+		max-width: 604px;
+		width: 100%;
+		margin-bottom: 20px;
+    }
+    
+    .must-log-in {
+margin-bottom: 20px;
+margin-left: 20px;
+}
+
+	.site-info, .site-info p {
+		word-wrap: break-word;
+		margin: 0;
+		width: 100%;
+		padding: 10px;
+		left: 0;
+		text-align: left;
+	}
+
+}
